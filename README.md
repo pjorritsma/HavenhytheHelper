@@ -6,6 +6,8 @@
 
 **An [Alt1 Toolkit](https://runeapps.org/alt1) app for the [Fenmoor Totems](https://runescape.wiki/w/Fenmoor_Totems) in RuneScape: which tree is next, and how much wood you still need.**
 
+[**Install**](#install) · [**Good to know**](#good-to-know) · [**☕ Ko-fi**](https://ko-fi.com/pjotter)
+
 </div>
 
 > [!NOTE]
@@ -43,6 +45,10 @@ The app only looks at your screen and draws on top of it. It never clicks or typ
 
 1. Run `python serve.py` in this folder.
 2. Open `http://localhost:8010` in your browser and click **Add to Alt1**.
+
+## Support
+
+Havenhythe Helper is free. Do you like it and want to give something back? You can [buy me a coffee on Ko-fi](https://ko-fi.com/pjotter) ☕
 
 ## License
 
