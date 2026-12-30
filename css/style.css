@@ -1,0 +1,497 @@
+/* Avoid recent CSS, the browser in Alt1 can be older */
+:root {
+  --back: #101722;
+  --back-light: #1f2d42;
+  --panel: rgba(6, 10, 17, 0.6);
+  --line: rgba(150, 175, 210, 0.25);
+  --gold: #e9bd66;
+  --text: #edf0f5;
+  --muted: #a9b5c6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--back);
+}
+
+body {
+  margin: 0;
+  padding: 8px;
+  color: var(--text);
+  background: radial-gradient(circle at 50% -40px, var(--back-light), var(--back) 260px) no-repeat var(--back);
+  font: 13px/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+.d-none {
+  display: none !important;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  margin-bottom: 7px;
+}
+
+#status {
+  flex: 1;
+  margin: 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 15px;
+}
+
+.dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e5674f;
+}
+
+.dot.good {
+  background: #64c878;
+}
+
+.icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--gold);
+  background: rgba(233, 189, 102, 0.1);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.icon-button + .icon-button {
+  margin-left: 5px;
+}
+
+.icon-button svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+.icon-button:hover {
+  color: #1a130a;
+  background: var(--gold);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+#newVersion {
+  display: flex;
+  align-items: center;
+  margin-bottom: 7px;
+  padding: 5px 6px 5px 10px;
+  border-color: var(--gold);
+}
+
+#newVersionText {
+  flex: 1;
+  margin-right: 8px;
+}
+
+#newVersion .button {
+  flex: none;
+  width: auto;
+  margin: 0;
+}
+
+/* ---------- Events ---------- */
+
+.event {
+  position: relative;
+  margin-bottom: 7px;
+  padding: 7px 10px 10px;
+  overflow: hidden;
+}
+
+.title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.time {
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.place,
+.state {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.active .state {
+  color: var(--text);
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 4px;
+}
+
+#tree.active {
+  border-color: #6fae5a;
+}
+
+#tree .time {
+  color: #a9dd94;
+}
+
+#tree .bar {
+  background: #6fae5a;
+}
+
+#treeButtons {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-gap: 5px;
+  margin: 6px 0 4px;
+}
+
+#treeButtons button {
+  min-height: 38px;
+  padding: 2px;
+  color: var(--text);
+  background: rgba(150, 175, 210, 0.1);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 700;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+#treeButtons button:hover:enabled {
+  border-color: #6fae5a;
+}
+
+#treeButtons button:disabled {
+  cursor: default;
+}
+
+#treeButtons span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+#treeButtons .now {
+  background: rgba(111, 174, 90, 0.3);
+  border-color: #6fae5a;
+}
+
+#treeButtons .now span {
+  color: var(--text);
+}
+
+#place,
+#fire {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  padding: 4px 10px;
+}
+
+#place.idle {
+  color: #ffc07a;
+  border-color: #d98a3a;
+}
+
+#fire {
+  color: #b8f08c;
+  border-color: #6fae5a;
+}
+
+/* ---------- Wood ---------- */
+
+#wood {
+  margin-bottom: 7px;
+  padding: 8px 10px;
+}
+
+.choice {
+  display: flex;
+}
+
+#totems {
+  position: relative;
+  margin-bottom: 7px;
+  padding: 6px 10px 8px;
+  overflow: hidden;
+}
+
+#totems input {
+  width: 58px;
+  margin: 0 4px;
+}
+
+#totems .bar {
+  background: var(--gold);
+}
+
+#doneText {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#totems input,
+#wood input,
+#wood select {
+  height: 24px;
+  padding: 0 4px;
+  color: var(--text);
+  background: #0a1019;
+  border: 1px solid #44546b;
+  border-radius: 5px;
+  font: inherit;
+}
+
+#wood .choice input {
+  width: 48px;
+  margin-right: 6px;
+}
+
+#wood .choice select {
+  flex: 1;
+  min-width: 0;
+}
+
+#wood table {
+  width: 100%;
+  margin: 5px 0 4px;
+  border-spacing: 0 3px;
+}
+
+#wood th {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  text-align: left;
+}
+
+#wood th[scope] {
+  color: var(--text);
+  font-size: 13px;
+}
+
+#wood td input {
+  width: 50px;
+}
+
+#wood tr > :last-child {
+  text-align: right;
+}
+
+.need {
+  font-weight: 700;
+}
+
+.unused {
+  opacity: 0.45;
+}
+
+#progress {
+  height: 5px;
+  margin: 6px 0 5px;
+  overflow: hidden;
+  background: rgba(150, 175, 210, 0.18);
+  border-radius: 3px;
+}
+
+#progressBar {
+  width: 0;
+  height: 100%;
+  background: var(--gold);
+}
+
+.enough #progressBar {
+  background: #64c878;
+}
+
+.enough #woodState {
+  color: #8fe0a0;
+}
+
+#woodHint {
+  margin-top: 4px;
+  color: #ffc07a;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* ---------- Settings ---------- */
+
+#settings {
+  margin-bottom: 7px;
+  padding: 5px 10px 10px;
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 27px;
+}
+
+.setting input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--gold);
+}
+
+.setting select {
+  width: 132px;
+  height: 24px;
+  color: var(--text);
+  background: #0a1019;
+  border: 1px solid #44546b;
+  border-radius: 5px;
+  font: inherit;
+}
+
+.button {
+  display: block;
+  width: 100%;
+  margin: 5px 0 7px;
+  padding: 4px 12px;
+  color: #1a130a;
+  background: var(--gold);
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #ffdc96;
+}
+
+#settings .button {
+  margin-bottom: 0;
+}
+
+.link {
+  padding: 0;
+  color: var(--gold);
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#notice {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 14px;
+}
+
+/* ---------- Information ---------- */
+
+.page {
+  padding: 4px 6px;
+}
+
+.page section {
+  margin-bottom: 8px;
+  padding: 7px 12px 8px;
+}
+
+.page h2 {
+  margin: 0 0 4px;
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.page p,
+.page ul {
+  margin: 0 0 6px;
+}
+
+.page ul {
+  padding-left: 18px;
+}
+
+.page li {
+  margin-bottom: 3px;
+}
+
+#report {
+  margin: 8px 0 0;
+  padding: 6px 8px;
+  list-style: none;
+  background: #05080d;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.page footer {
+  color: var(--muted);
+  text-align: center;
+}
+
+.page a {
+  color: var(--gold);
+}
+
+/* ---------- Chat ---------- */
+
+#reader {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+summary {
+  cursor: pointer;
+}
+
+#lines {
+  max-height: 150px;
+  margin: 5px 0 0;
+  padding: 5px 8px;
+  overflow-y: auto;
+  list-style: none;
+  background: #05080d;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}

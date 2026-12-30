@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Havenhythe Helper</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- The hash makes sure that nobody can change this file -->
+  <script src="https://www.unpkg.com/alt1@0.1.3/dist/base/index.js" crossorigin="anonymous"
+    integrity="sha384-SH8zHr5lhNGRUmUYySZyazRoJM9zep3+K2On1e/f7PoP9NZFZTe04m5nfE3wq8gh"></script>
+</head>
+
+<body>
+  <div class="header">
+    <span id="statusDot" class="dot"></span>
+    <span id="status">Loading...</span>
+    <button id="infoButton" class="icon-button" title="Information" aria-label="Information"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.600"/><path d="M8 9.500h6V19h2.500v2.500h-9V19H10v-7H8z"/></svg></button>
+    <button id="settingsButton" class="icon-button" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2h4l.6 2.900 2 .85 2.500-1.600 2.800 2.800-1.600 2.500.85 2L24 12v0l-2.850 2.550-.85 2 1.600 2.500-2.800 2.800-2.500-1.600-2 .85L14 24h-4l-.6-2.900-2-.85-2.500 1.600-2.800-2.800 1.600-2.500-.85-2L0 12l2.850-2.550.85-2-1.600-2.500 2.800-2.800 2.500 1.600 2-.85zM12 8.500a3.700 3.700 0 1 0 0 7.400 3.700 3.700 0 0 0 0-7.400z"/></svg></button>
+  </div>
+
+  <a id="install" class="button d-none">Add to Alt1</a>
+
+  <div id="newVersion" class="panel d-none">
+    <span id="newVersionText"></span>
+    <button id="updateButton" class="button">Update</button>
+  </div>
+
+  <div id="settings" class="panel d-none">
+    <label class="setting">Alert for the next tree
+      <select id="treeAlertSetting">
+        <option value="-1">Off</option>
+        <option value="0">When it changes</option>
+        <option value="30">30 seconds before</option>
+        <option value="60">1 minute before</option>
+        <option value="120">2 minutes before</option>
+      </select>
+    </label>
+    <label class="setting">Alert when you stand still
+      <select id="idleAlertSetting">
+        <option value="0">Off</option>
+        <option id="automaticIdle" value="-1">Automatic</option>
+        <option value="15">After 15 seconds</option>
+        <option value="30">After 30 seconds</option>
+        <option value="45">After 45 seconds</option>
+        <option value="60">After 1 minute</option>
+        <option value="120">After 2 minutes</option>
+      </select>
+    </label>
+    <label class="setting">Alert for empowered fires <input id="fireSetting" type="checkbox"></label>
+    <label class="setting">Alert for a full backpack <input id="fullSetting" type="checkbox"></label>
+    <label class="setting">Alert for enough wood <input id="enoughSetting" type="checkbox"></label>
+    <label class="setting">Message on top of the game <input id="messageSetting" type="checkbox"></label>
+    <label class="setting">Sound
+      <select id="volumeSetting">
+        <option value="0">Off</option>
+        <option value="1">Soft</option>
+        <option value="2">Normal</option>
+        <option value="4">Loud</option>
+      </select>
+    </label>
+    <button id="testButton" class="button">Test the alert</button>
+    <p id="notice">Created using intellectual property belonging to Jagex Limited under the terms of Jagex's Fan Content Policy. This content is not endorsed by or affiliated with Jagex.</p>
+  </div>
+
+  <div id="tree" class="event panel">
+    <div class="title"><b id="treeName">Fenmoor trees</b><span id="treeTime" class="time"></span></div>
+    <div id="treeState" class="state"></div>
+    <div id="treeButtons">
+      <button data-tree="east">East<span></span></button>
+      <button data-tree="south">South<span></span></button>
+      <button data-tree="north">North<span></span></button>
+    </div>
+    <button id="resetButton" class="link">Not right? Set the tree again</button>
+    <div id="treeBar" class="bar"></div>
+  </div>
+
+  <div id="place" class="panel d-none"><span id="placeText"></span><b id="placeTime"></b></div>
+
+  <div id="fire" class="panel d-none"><span>Empowered fires</span><b id="fireTime"></b></div>
+
+  <div id="wood" class="panel">
+    <div class="choice">
+      <input id="amount" type="number" min="1" max="50" aria-label="How many totems">
+      <select id="totem" aria-label="Totem">
+        <option value="toad">Toad totem (65)</option>
+        <option value="mollusc">Mollusc totem (85)</option>
+        <option value="elemental">Elemental totem (105)</option>
+      </select>
+    </div>
+    <table>
+      <tr><th></th><th>Bag</th><th>Pile</th><th title="How much is still needed if you only use this kind">Still needed</th></tr>
+      <tr id="rootsRow">
+        <th scope="row">Roots</th>
+        <td><input id="rootsBag" type="number" min="0" max="999" aria-label="Roots in your backpack"></td>
+        <td><input id="rootsPile" type="number" min="0" max="150" aria-label="Roots in the pile"></td>
+        <td id="rootsNeed" class="need"></td>
+      </tr>
+      <tr id="barkRow">
+        <th scope="row">Bark</th>
+        <td><input id="barkBag" type="number" min="0" max="999" aria-label="Bark in your backpack"></td>
+        <td><input id="barkPile" type="number" min="0" max="150" aria-label="Bark in the pile"></td>
+        <td id="barkNeed" class="need"></td>
+      </tr>
+      <tr id="logsRow">
+        <th scope="row">Logs</th>
+        <td><input id="logsBag" type="number" min="0" max="999" aria-label="Logs in your backpack"></td>
+        <td><input id="logsPile" type="number" min="0" max="150" aria-label="Logs in the pile"></td>
+        <td id="logsNeed" class="need"></td>
+      </tr>
+    </table>
+    <div id="progress"><div id="progressBar"></div></div>
+    <div id="woodState" class="state"></div>
+    <div id="woodHint" class="d-none"></div>
+  </div>
+
+  <div id="totems" class="panel">
+    <label>Totems made <input id="done" type="number" min="0" max="99999"> <span id="doneText"></span></label>
+    <div id="doneBar" class="bar"></div>
+  </div>
+
+  <details id="reader">
+    <summary>What the app reads</summary>
+    <ul id="lines"></ul>
+  </details>
+</body>
+
+<script src="scripts/version.js"></script>
+<script src="scripts/chatreader.js"></script>
+<script src="scripts/fenmoor.js"></script>
+<script src="scripts/app.js"></script>
+
+</html>

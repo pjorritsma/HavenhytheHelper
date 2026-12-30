@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Havenhythe Helper - Information</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="page">
+    <section class="panel">
+      <h2>The trees</h2>
+      <p>In Fenmoor one petrified tree is active for 20 minutes: first east, then south, then north. Stand near a tree when it changes, then a bogolin shouts and the app sets the countdown by itself. Or click a tree at the moment that it starts. Each world has its own countdown, if Alt1 knows your world. Do you not see a world? Then set the tree again after you hop.</p>
+    </section>
+
+    <section class="panel">
+      <h2>The wood</h2>
+      <p>Choose a totem and how many you want. The app counts what you chop, and reads the pile when you put wood in it or check it. Under Still needed you see how much would be enough of that kind alone. Totems can take a bit less, the app uses the highest numbers of the wiki. After 10 pieces of wood you also see about how long you still have to chop.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Standing still</h2>
+      <p>You get an alert when you were busy, and then got no wood, didn't swing your hatchet and didn't click in the game for a while. After you put wood in the pile it waits until you chop again or a totem is finished, because you can be carving. With Automatic the app learns how long it usually takes you to get wood, until then it's 30 seconds. The app knows at which tree you are because only the active tree gives wood, and because each tree has its own bogolin: Moldfoot in the east, Dampknees in the south and Slugtoes in the north.</p>
+    </section>
+
+    <section class="panel">
+      <h2>After carving</h2>
+      <p>The game doesn't say how much wood a totem takes. Put your wood in the pile after carving, or change the numbers yourself. When the game says that you ran out of wood, you get an alert. The app reads how many totems you made when you finish one. You can also type it.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Keep it out of the way</h2>
+      <p>Minimize the app with the button at its top right. It keeps watching, and you still get the alerts. Don't close it, and don't minimize the game itself.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Is the chat not read?</h2>
+      <ul>
+        <li>The whole chat window has to be visible, with nothing on top of it</li>
+        <li>Interface scaling has to be 100%</li>
+        <li>Game messages have to be on in that chat window, and not filtered</li>
+        <li>Turn on local timestamps in the chat box, without them not all wood is counted</li>
+        <li>Try a smaller or larger font for the chat</li>
+      </ul>
+      <button id="reportButton" class="button">Show what the app sees</button>
+      <ul id="report" class="d-none"></ul>
+    </section>
+
+    <footer>
+      Questions or feedback? Send a DM to <b>.pjotter</b> on Discord<br>
+      Data from the <a href="https://runescape.wiki/w/Fenmoor_Totems" target="_blank" rel="noopener">RuneScape Wiki</a><br>
+      Made by PJ0tter. The app is free, you can <a href="https://ko-fi.com/pjotter" target="_blank" rel="noopener">support its development</a> ☕<br>
+      Version <span id="version"></span>
+    </footer>
+  </div>
+
+  <script src="scripts/version.js"></script>
+  <script>
+    // The app can still be an older version than this window, because Alt1 keeps files for a while
+    try {
+      document.getElementById("version").textContent = window.opener.appVersion || window.appVersion;
+    }
+    catch (e) {
+      document.getElementById("version").textContent = window.appVersion;
+    }
+
+    document.getElementById("reportButton").addEventListener("click", () => {
+      const list = document.getElementById("report");
+      let lines = ["Open this window with the i in the app, then it can show this."];
+
+      try {
+        lines = window.opener.getReport();
+      }
+      catch (e) {
+        console.log("Can't reach the app: " + e.message);
+      }
+
+      list.textContent = "";
+      lines.forEach(line => list.appendChild(document.createElement("li")).textContent = line);
+      list.classList.remove("d-none");
+    });
+  </script>
+</body>
+
+</html>

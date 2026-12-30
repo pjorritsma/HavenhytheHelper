@@ -1,0 +1,15 @@
+<svg width="256" height="256" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<defs>
+<radialGradient id="g" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#7fae6a"/><stop offset=".6" stop-color="#355c3c"/><stop offset="1" stop-color="#14281d"/></radialGradient>
+<linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0a0"/><stop offset=".5" stop-color="#dca044"/><stop offset="1" stop-color="#7d4c12"/></linearGradient>
+</defs>
+<circle cx="128" cy="128" r="126" fill="#10141c"/>
+<circle cx="128" cy="128" r="118" fill="url(#r)"/>
+<circle cx="128" cy="128" r="105" fill="#10141c"/>
+<circle cx="128" cy="128" r="100" fill="url(#g)"/>
+<g stroke="#10141c" stroke-width="9" stroke-linejoin="round">
+<path d="M94 206V68Q128 40 162 68V206Z" fill="url(#r)"/>
+<path d="M94 108L58 92V122L94 138ZM162 108L198 92V122L162 138Z" fill="url(#r)"/>
+</g>
+<g fill="#10141c"><circle cx="113" cy="91" r="9"/><circle cx="143" cy="91" r="9"/><path d="M108 116H148V126H108ZM106 152H150V160H106ZM106 176H150V184H106Z"/></g>
+</svg>
